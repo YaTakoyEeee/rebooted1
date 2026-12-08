@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REBOOTED – Tested electronics</title>
+<meta name="claude:search" content="A working storefront for REBOOTED, a Dubai shop selling tested vintage, pre-loved and new electronics. Visitors browse and search a catalogue, filter by category, open product pages with condition grades and warranty, fill a cart with VAT-inclusive totals, check out, get a trade-in estimate and find the store. Bright yellow and teal retro look with a photo of every gadget and a photo credits page.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, confident retro shop that sells trust, not just gadgets
+   IDEA: a thrift-store shelf where every item wears a paper "TESTED" price tag
+   PICTURE: illustrated gadgets on a testing counter; every product drawn, no stock photos
+   COLOUR and TYPE: brand yellow dominant, deep teal support, black ink, tomato accent; Rubik 900/400
+   LAYOUT: hash-routed pages: home, shop, product, cart, checkout, trade-in, visit, about, contact */
+:root{color-scheme:light dark;--y:#F4C542;--t:#2C6577;--td:#1D4654;--acc:#E4572E;--bg:light-dark(#F4C542,#0F2A33);--card:light-dark(#fff,#18393F);--ink:light-dark(#161616,#F6F1E3);--mut:light-dark(#4b4b4b,#B9C7C9);--line:light-dark(#161616,#F6F1E3);--soft:light-dark(#FFF3C9,#21474F)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(40px,6vw,64px)}h2{font-size:clamp(30px,4vw,44px)}h3{font-size:20px;font-weight:800}
+a{color:inherit}button,input,select,textarea{font:inherit;font-size:16px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:2px solid var(--line);background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;box-shadow:5px 5px 0 var(--line)}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.muted{color:var(--mut)}.small{font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:var(--t);color:#fff;border-bottom:3px solid #161616}
+.nav{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;max-width:1240px;margin:0 auto;padding:12px max(5vw,16px)}
+.logo{font-weight:900;font-size:26px;letter-spacing:.02em;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo svg{width:30px;height:30px}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;flex:1}
+.links a{text-decoration:none;font-weight:500;padding:6px 2px;border-bottom:3px solid transparent}
+.links a.on{border-color:var(--y)}
+@media(max-width:700px){.nav{justify-content:space-between}.links{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;gap:18px}.links a{flex:none}}
+.cartbtn{display:flex;align-items:center;gap:8px;background:var(--y);color:#161616;border:2px solid #161616;border-radius:999px;padding:6px 14px;font-weight:800;text-decoration:none;min-height:44px}
+.cartbtn b{background:#161616;color:var(--y);border-radius:999px;padding:0 8px;font-size:14px}
+.notice{background:#161616;color:#F6F1E3;font-size:13px;text-align:center;padding:6px 16px}
+</style>
+<div class="notice">Student project demo (EBU-200-1) · no real orders or payments</div>
+<header><nav class="nav" aria-label="Main">
+<a class="logo" href="#home" aria-label="REBOOTED home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="#F4C542" stroke="#161616" stroke-width="2"/><path d="M16 8v8" stroke="#161616" stroke-width="3" stroke-linecap="round"/><path d="M10.5 11.5a8 8 0 1 0 11 0" fill="none" stroke="#161616" stroke-width="3" stroke-linecap="round"/></svg>REBOOTED</a>
+<div class="links"><a href="#shop">Shop</a><a href="#trade-in">Trade in</a><a href="#visit">Visit the store</a><a href="#about">About us</a><a href="#contact">Contact</a></div>
+<a class="cartbtn" href="#cart" aria-label="Cart">Cart <b id="cartCount">0</b></a>
+</nav></header>
+
+<main id="app" tabindex="-1"></main>
+
+<style>
+footer{background:#161616;color:#F6F1E3}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:28px;max-width:1240px;margin:0 auto}
+footer a{color:#F6F1E3;text-decoration:none;display:block;padding:4px 0}footer a:hover{color:var(--y)}
+footer h3{color:var(--y);font-size:16px}
+</style>
+<footer class="band"><div class="fgrid">
+<div><div class="logo" style="color:var(--y)">REBOOTED</div><p class="small">Tested vintage, pre-loved and new electronics in Al Karama, Dubai. Every pre-owned item is checked before sale and comes with a 12-month warranty.</p></div>
+<div><h3>Shop</h3><a href="#shop-vintage">Vintage</a><a href="#shop-preloved">Pre-loved</a><a href="#shop-new">New</a><a href="#trade-in">Trade in your device</a></div>
+<div><h3>Help</h3><a href="#about">How we test</a><a href="#about">Warranty and returns</a><a href="#visit">Click and collect</a><a href="#contact">Contact us</a><a href="#credits">Photo credits</a></div>
+<div><h3>Follow</h3><a href="https://www.instagram.com/" rel="noopener">Instagram</a><a href="https://www.tiktok.com/" rel="noopener">TikTok</a><a href="https://www.facebook.com/" rel="noopener">Facebook</a><p class="small" style="opacity:.7">Social profiles will be linked once accounts are created.</p></div>
+</div><p class="small" style="max-width:1240px;margin:28px auto 0;opacity:.7">© 2026 REBOOTED · Maya Sami, Janice Almeida, Ivan Trifonov, Egor Galiev · Prices in AED, including 5% VAT.</p></footer>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center;max-width:1240px;margin:0 auto}
+.hero p{font-size:19px;max-width:34em}
+.hero .fig{min-height:0;margin-bottom:24px}
+.shelf{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:18px;background:var(--t);border:2px solid var(--line);border-radius:24px;box-shadow:6px 6px 0 var(--line)}
+.sh{position:relative;aspect-ratio:1/1;background:#fff;border:2px solid #161616;border-radius:14px;overflow:hidden;transform:rotate(var(--r));transition:transform .2s}.sh:hover{transform:rotate(0) scale(1.03)}
+.sh .ph{padding:12%}.sh .tag{top:8px;left:8px;font-size:11px}.pt{position:absolute;right:8px;bottom:8px;background:#161616;color:#F4C542;font-weight:800;font-size:13px;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.badge{position:absolute;right:-6px;bottom:-16px;background:var(--acc);color:#fff;font-weight:800;border:2px solid #161616;border-radius:10px;padding:8px 14px;transform:rotate(3deg)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 24px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:22px}
+.cat{display:grid;grid-template-rows:200px 1fr;text-decoration:none;overflow:hidden;transition:transform .15s}
+.cat:hover{transform:translate(-2px,-2px)}
+.cat .art{border-bottom:2px solid var(--line)}
+.cat .tx{padding:18px 20px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:22px;counter-reset:s}
+.how .card{padding:22px}
+.how .ic{width:56px;height:56px;border-radius:14px;background:var(--y);border:2px solid var(--line);display:grid;place-items:center;margin-bottom:12px}
+.teal{background:var(--t);color:#fff}.teal .card{color:var(--ink)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;max-width:1240px;margin:0 auto}
+@media(max-width:760px){.hero,.split{grid-template-columns:1fr}.hero .fig{min-height:300px}}
+</style>
+
+<style>
+.shopbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0 26px}
+.search{flex:1 1 280px;display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:0 16px;min-height:50px}
+.search input{border:0;background:transparent;color:var(--ink);flex:1;min-height:46px;outline:none}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+select.sort{min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:22px}
+.p{display:flex;flex-direction:column;overflow:hidden}
+.p .art{aspect-ratio:1/1;border-bottom:2px solid var(--line);position:relative}
+.art{background:#fff;position:relative;overflow:hidden}.art>.ph,.sh>.ph{position:absolute;inset:0}.ph{width:100%;height:100%;display:block;object-fit:contain;padding:8%;background:#fff}.ph.cover{padding:6% 20%}.line .ph{padding:6%}
+.p .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.p a.name{font-weight:800;font-size:18px;text-decoration:none;line-height:1.2;min-height:2.4em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.p .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto}
+.price{font-weight:900;font-size:20px;white-space:nowrap}
+.tag{position:absolute;top:12px;left:12px;background:#fff;color:#161616;border:2px solid #161616;border-radius:6px;padding:2px 8px;font-size:13px;font-weight:800;transform:rotate(-4deg)}
+.grade{font-size:13px;font-weight:700;padding:2px 8px;border-radius:999px;border:1.5px solid var(--line);white-space:nowrap}
+.add{min-height:44px;min-width:44px;border-radius:12px;border:2px solid var(--line);background:var(--y);color:#161616;font-weight:800;cursor:pointer;padding:0 12px}
+.empty{padding:40px;text-align:center}
+</style>
+
+<style>
+.pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);max-width:1240px;margin:0 auto;align-items:start}
+.pd .art{aspect-ratio:1/1;overflow:hidden;position:relative}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;margin:18px 0}
+.fact{background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:12px}
+.fact b{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.specs{width:100%;border-collapse:collapse;margin-top:10px}.specs td{padding:8px 0;border-bottom:1.5px solid color-mix(in srgb,var(--line) 25%,transparent)}.specs td:first-child{color:var(--mut);width:40%}
+.qty{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:999px;overflow:hidden}
+.qty button{width:44px;height:44px;border:0;background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.qty span{min-width:32px;text-align:center;font-weight:800}
+.back{display:inline-block;margin-bottom:18px;font-weight:700}
+@media(max-width:760px){.pd{grid-template-columns:1fr}}
+</style>
+
+<style>
+.cartwrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;max-width:1240px;margin:0 auto;align-items:start}
+.line{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px;border-bottom:2px solid color-mix(in srgb,var(--line) 20%,transparent)}
+.line .art{width:96px;height:96px;border-radius:12px;overflow:hidden;border:2px solid var(--line)}
+.line:last-child{border-bottom:0}
+.sum{padding:22px}.sum .r{display:flex;justify-content:space-between;padding:7px 0}.sum .r span:last-child{white-space:nowrap;font-weight:700}
+.sum .tot{border-top:2px solid var(--line);margin-top:8px;padding-top:12px;font-size:20px;font-weight:900}
+.promo{display:flex;gap:8px;margin:12px 0}.promo input{flex:1;min-height:44px;border-radius:12px;border:2px solid var(--line);padding:0 12px;background:var(--card);color:var(--ink)}
+.link{background:none;border:0;color:var(--ink);text-decoration:underline;cursor:pointer;padding:8px 0;min-height:44px}
+form .f{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+form label{font-weight:700;font-size:15px}
+form input,form select,form textarea{min-height:48px;border-radius:12px;border:2px solid var(--line);padding:10px 14px;background:var(--card);color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;cursor:pointer;background:var(--card)}
+.opt input{min-height:auto;margin-top:4px;width:20px;height:20px}
+.opt:has(input:checked){background:var(--soft);box-shadow:3px 3px 0 var(--line)}
+.err{color:var(--acc);font-weight:700;font-size:14px}
+@media(max-width:860px){.cartwrap{grid-template-columns:1fr}}@media(max-width:520px){.two{grid-template-columns:1fr}.line{grid-template-columns:72px minmax(0,1fr)}.line .art{width:72px;height:72px}.line .act{grid-column:1/-1}}
+</style>
+
+<script>
+{
+const C={y:'#F4C542',t:'#2C6577',k:'#161616',w:'#ffffff',a:'#E4572E',g:'#c9c9c9'};
+// ---------- illustrations: each returns SVG inner markup on a 200x200 canvas, coloured by c ----------
+const sh=(x,y,w,h,r)=>`<rect x="${x+6}" y="${y+7}" width="${w}" height="${h}" rx="${r}" fill="${C.k}" opacity=".18"/>`;
+const D={
+ boombox:c=>`${sh(20,70,160,90,14)}<path d="M60 70V52h80v18" fill="none" stroke="${C.k}" stroke-width="7" stroke-linecap="round"/><line x1="118" y1="52" x2="150" y2="18" stroke="${C.k}" stroke-width="4"/><rect x="20" y="70" width="160" height="90" rx="14" fill="${c}" stroke="${C.k}" stroke-width="4"/><circle cx="56" cy="122" r="26" fill="${C.k}"/><circle cx="56" cy="122" r="12" fill="${C.g}"/><circle cx="144" cy="122" r="26" fill="${C.k}"/><circle cx="144" cy="122" r="12" fill="${C.g}"/><rect x="84" y="102" width="32" height="22" rx="4" fill="${C.w}" stroke="${C.k}" stroke-width="3"/><rect x="34" y="80" width="132" height="10" rx="5" fill="${C.w}" opacity=".7"/>`,
+ cd:c=>`<ellipse cx="106" cy="168" rx="70" ry="10" fill="${C.k}" opacity=".18"/><circle cx="100" cy="104" r="72" fill="${c}" stroke="${C.k}" stroke-width="4"/><circle cx="100" cy="104" r="50" fill="#dfe6ea" stroke="${C.k}" stroke-width="3"/><path d="M70 80a42 42 0 0 1 40-18" stroke="${C.w}" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="100" cy="104" r="10" fill="${c}" stroke="${C.k}" stroke-width="3"/><rect x="150" y="150" width="22" height="10" rx="4" fill="${C.k}"/>`,
+ turntable:c=>`${sh(18,60,164,110,14)}<rect x="18" y="60" width="164" height="110" rx="14" fill="${c}" stroke="${C.k}" stroke-width="4"/><circle cx="88" cy="114" r="42" fill="${C.k}"/><circle cx="88" cy="114" r="30" fill="#2a2a2a" stroke="#444" stroke-width="2"/><circle cx="88" cy="114" r="10" fill="${C.a}"/><path d="M156 74v52l-30 18" stroke="${C.w}" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="156" cy="74" r="8" fill="${C.w}" stroke="${C.k}" stroke-width="3"/><rect x="140" y="150" width="28" height="8" rx="4" fill="${C.w}"/>`,
+ ipod:c=>`${sh(56,20,88,160,16)}<rect x="56" y="20" width="88" height="160" rx="16" fill="${c}" stroke="${C.k}" stroke-width="4"/><rect x="68" y="32" width="64" height="52" rx="5" fill="${C.t}"/><rect x="76" y="42" width="36" height="5" rx="2" fill="${C.y}"/><rect x="76" y="54" width="46" height="5" rx="2" fill="${C.w}" opacity=".7"/><circle cx="100" cy="132" r="30" fill="${C.w}" stroke="${C.k}" stroke-width="3"/><circle cx="100" cy="132" r="11" fill="${c}" stroke="${C.k}" stroke-width="3"/>`,
+ mp3:c=>`${sh(66,30,68,140,30)}<rect x="66" y="30" width="68" height="140" rx="30" fill="${c}" stroke="${C.k}" stroke-width="4"/><rect x="78" y="52" width="44" height="34" rx="5" fill="${C.k}"/><rect x="84" y="62" width="26" height="4" rx="2" fill="${C.y}"/><circle cx="100" cy="120" r="16" fill="${C.w}" stroke="${C.k}" stroke-width="3"/><rect x="90" y="168" width="20" height="16" rx="3" fill="${C.g}" stroke="${C.k}" stroke-width="3"/>`,
+ walkman:c=>`${sh(36,40,128,120,12)}<path d="M40 70V40q60-40 120 0v30" fill="none" stroke="${C.k}" stroke-width="7"/><rect x="36" y="56" width="128" height="104" rx="12" fill="${c}" stroke="${C.k}" stroke-width="4"/><rect x="52" y="74" width="96" height="50" rx="6" fill="${C.w}" stroke="${C.k}" stroke-width="3"/><circle cx="80" cy="99" r="11" fill="${C.k}"/><circle cx="120" cy="99" r="11" fill="${C.k}"/><rect x="52" y="134" width="22" height="12" rx="3" fill="${C.k}"/><rect x="80" y="134" width="22" height="12" rx="3" fill="${C.k}"/><rect x="108" y="134" width="22" height="12" rx="3" fill="${C.a}"/>`,
+ console:c=>`${sh(30,40,70,130,10)}<rect x="30" y="40" width="70" height="130" rx="10" fill="${c}" stroke="${C.k}" stroke-width="4"/><rect x="42" y="60" width="46" height="6" rx="3" fill="${C.k}" opacity=".4"/><circle cx="65" cy="150" r="6" fill="#3fa9f5"/><g transform="rotate(14 145 110)">${sh(126,40,38,130,14)}<rect x="126" y="40" width="38" height="130" rx="14" fill="${C.w}" stroke="${C.k}" stroke-width="4"/><circle cx="145" cy="66" r="8" fill="${C.g}" stroke="${C.k}" stroke-width="2"/><rect x="138" y="88" width="14" height="14" rx="4" fill="${C.k}"/><circle cx="145" cy="128" r="4" fill="${C.k}"/><circle cx="145" cy="142" r="4" fill="${C.k}"/></g>`,
+ psp:c=>`${sh(12,64,176,76,38)}<rect x="12" y="64" width="176" height="76" rx="38" fill="${c}" stroke="${C.k}" stroke-width="4"/><rect x="58" y="74" width="84" height="56" rx="4" fill="${C.k}"/><rect x="66" y="82" width="30" height="16" fill="${C.t}"/><rect x="30" y="96" width="18" height="6" rx="2" fill="${C.k}"/><rect x="36" y="90" width="6" height="18" rx="2" fill="${C.k}"/><circle cx="164" cy="90" r="5" fill="${C.k}"/><circle cx="164" cy="112" r="5" fill="${C.k}"/><circle cx="154" cy="101" r="5" fill="${C.k}"/><circle cx="174" cy="101" r="5" fill="${C.k}"/>`,
+ ds:c=>`${sh(44,18,112,164,12)}<rect x="44" y="18" width="112" height="78" rx="12" fill="${c}" stroke="${C.k}" stroke-width="4"/><rect x="62" y="30" width="76" height="54" rx="3" fill="${C.t}"/><rect x="72" y="40" width="22" height="14" fill="${C.y}"/><rect x="44" y="104" width="112" height="78" rx="12" fill="${c}" stroke="${C.k}" stroke-width="4"/><rect x="72" y="114" width="56" height="44" rx="3" fill="${C.k}"/><rect x="52" y="132" width="14" height="5" rx="2" fill="${C.k}"/><rect x="57" y="127" width="5" height="15" rx="2" fill="${C.k}"/><circle cx="142" cy="128" r="4" fill="${C.k}"/><circle cx="142" cy="142" r="4" fill="${C.k}"/>`,
+ airfryer:c=>`${sh(46,26,108,150,30)}<rect x="46" y="26" width="108" height="150" rx="30" fill="${c}" stroke="${C.k}" stroke-width="4"/><rect x="62" y="40" width="76" height="32" rx="10" fill="${C.k}"/><text x="100" y="62" text-anchor="middle" font-family="Rubik, Arial, sans-serif" font-weight="800" font-size="14" fill="${C.y}">200°</text><rect x="58" y="88" width="84" height="76" rx="16" fill="${C.k}" opacity=".85"/><rect x="80" y="112" width="40" height="12" rx="6" fill="${C.g}"/>`,
+ toaster:c=>`${sh(28,70,144,96,30)}<rect x="28" y="70" width="144" height="96" rx="30" fill="${c}" stroke="${C.k}" stroke-width="4"/><rect x="60" y="54" width="34" height="26" rx="6" fill="#e3a857" stroke="${C.k}" stroke-width="3"/><rect x="106" y="54" width="34" height="26" rx="6" fill="#e3a857" stroke="${C.k}" stroke-width="3"/><rect x="28" y="74" width="144" height="14" fill="${C.k}" opacity=".15"/><rect x="150" y="110" width="22" height="10" rx="4" fill="${C.k}"/><circle cx="60" cy="130" r="9" fill="${C.w}" stroke="${C.k}" stroke-width="3"/>`,
+ kettle:c=>`<ellipse cx="104" cy="172" rx="62" ry="9" fill="${C.k}" opacity=".18"/><path d="M50 160 L60 70 Q100 50 140 70 L150 160 Z" fill="${c}" stroke="${C.k}" stroke-width="4" stroke-linejoin="round"/><path d="M140 80q36 10 22 60" fill="none" stroke="${C.k}" stroke-width="9" stroke-linecap="round"/><path d="M60 82 L30 60" stroke="${C.k}" stroke-width="9" stroke-linecap="round"/><rect x="40" y="156" width="120" height="14" rx="6" fill="${C.k}"/><rect x="88" y="56" width="24" height="10" rx="4" fill="${C.k}"/><path d="M76 92v50" stroke="${C.w}" stroke-width="6" stroke-linecap="round" opacity=".6"/>`,
+ camera:c=>`${sh(18,60,164,104,16)}<rect x="52" y="42" width="56" height="26" rx="6" fill="${C.k}"/><rect x="18" y="60" width="164" height="104" rx="16" fill="${C.k}"/><rect x="18" y="86" width="164" height="52" fill="${c}"/><circle cx="100" cy="112" r="42" fill="${C.w}" stroke="${C.k}" stroke-width="5"/><circle cx="100" cy="112" r="28" fill="${C.t}"/><circle cx="100" cy="112" r="14" fill="${C.k}"/><circle cx="92" cy="104" r="5" fill="${C.w}" opacity=".8"/><rect x="150" y="70" width="22" height="10" rx="4" fill="${C.y}"/>`,
+ ereader:c=>`${sh(50,20,100,160,10)}<rect x="50" y="20" width="100" height="160" rx="10" fill="${c}" stroke="${C.k}" stroke-width="4"/><rect x="60" y="32" width="80" height="120" rx="3" fill="#f4f1ea"/>${[0,1,2,3,4,5,6].map(i=>`<rect x="68" y="${44+i*14}" width="${i%3?60:44}" height="5" rx="2" fill="#bdb6a8"/>`).join('')}`,
+ headphones:c=>`<path d="M40 120V100a60 60 0 0 1 120 0v20" fill="none" stroke="${C.k}" stroke-width="12" stroke-linecap="round"/>${sh(24,104,40,66,16)}${sh(136,104,40,66,16)}<rect x="24" y="104" width="40" height="66" rx="16" fill="${c}" stroke="${C.k}" stroke-width="4"/><rect x="136" y="104" width="40" height="66" rx="16" fill="${c}" stroke="${C.k}" stroke-width="4"/>`,
+ action:c=>`${sh(50,56,100,92,16)}<rect x="50" y="56" width="100" height="92" rx="16" fill="${c}" stroke="${C.k}" stroke-width="4"/><circle cx="100" cy="102" r="30" fill="${C.k}"/><circle cx="100" cy="102" r="18" fill="${C.t}"/><circle cx="94" cy="96" r="5" fill="${C.w}" opacity=".8"/><rect x="122" y="48" width="18" height="10" rx="3" fill="${C.a}"/>`,
+ crt:c=>`${sh(26,54,148,112,18)}<line x1="80" y1="20" x2="100" y2="54" stroke="${C.k}" stroke-width="5"/><line x1="124" y1="20" x2="100" y2="54" stroke="${C.k}" stroke-width="5"/><rect x="26" y="54" width="148" height="112" rx="18" fill="${c}" stroke="${C.k}" stroke-width="4"/><rect x="40" y="68" width="96" height="84" rx="18" fill="${C.t}"/><path d="M54 84q12-6 24 0" stroke="${C.w}" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/><circle cx="154" cy="90" r="8" fill="${C.w}" stroke="${C.k}" stroke-width="3"/><circle cx="154" cy="116" r="6" fill="${C.w}" stroke="${C.k}" stroke-width="3"/>`
+};
+const tile=(kind,c,bg)=>`<svg viewBox="0 0 200 200" role="img" aria-hidden="true"><rect width="200" height="200" fill="${bg}"/><circle cx="100" cy="104" r="78" fill="${C.w}" opacity=".35"/><g transform="translate(14 14) scale(.86)">${D[kind](c)}</g></svg>`;
+
+// ---------- catalogue (sample stock for the demo) ----------
+const CAT={vintage:{n:'Vintage',bg:'#9ED2C6',d:'Discontinued classics, restored and working'},preloved:{n:'Pre-loved',bg:'#F7B7A3',d:'Used electronics and appliances, tested and graded'},new:{n:'New',bg:'#B8C9F2',d:'The latest releases, sealed in box'}};
+const P=[
+ ['sharp-boombox','Sharp dual-cassette boombox','vintage','boombox','#B23A3A','Silver','Good',450,'Big 1980s boombox with twin cassette decks, radio and detachable speakers. Both decks, tuner and speakers tested; new belts fitted.',{Era:'1980s',Power:'Mains or D batteries',Includes:'Power cable'},'boombox','Sharp GF-777 Boombox - Ghettoblaster (edited and cropped).jpg','Sharpoff at Russian Wikipedia','Public domain'],
+ ['sony-walkman-wm41','Sony Walkman WM-41','vintage','walkman','#3E7CB1','Black','Good',140,'Classic cassette Walkman. Playback speed calibrated and heads cleaned. Light scratches on the case.',{Era:'1980s',Power:'1× AA',Includes:'Wired headphones'},'walkman','Sony Walkman WM-41.jpg','Dillan Payne','CC BY-SA 4.0'],
+ ['ipod-mini-blue','iPod mini 2nd gen, 4 GB','vintage','ipod','#A9D3F0','Blue','Very good',189,'Click wheel and screen tested; battery holds 80% of original capacity. Reset and ready to sync.',{Storage:'4 GB',Battery:'80% health',Includes:'USB cable'},'ipodmini','IPod mini blue front 2G.jpg','Noriv','CC BY-SA 3.0'],
+ ['ipod-classic','iPod classic 6th gen','vintage','ipod','#3A3A3A','Black','Good',349,'The last of the click-wheel iPods. Storage scanned with no errors; new battery fitted.',{Storage:'80 GB',Battery:'New',Includes:'USB cable'},'ipodclassic','Ipod-classic-6th-gen.jpg','Evan-Amos','Public domain'],
+ ['sony-discman','Sony Discman ESP D-E307CK','vintage','cd','#C8CED3','Silver grey','Good',129,'Portable CD player with electronic shock protection and Mega Bass. Tested with CD-R and pressed discs.',{Power:'2× AA or adapter',Includes:'Adapter'},'discman','Sony-Discman-D-E307CK.jpg','Mikus','CC BY-SA 4.0'],
+ ['sony-trinitron','Sony Trinitron colour TV','vintage','crt','#C47A4D','Wood finish','Good',450,'A design classic with a wood cabinet. Picture tube, colour and controls tested; works with retro consoles through RF.',{Screen:'13 inch',Inputs:'RF aerial',Includes:'Power cable'},'trinitron','Trinitron KV-1320UB front.jpg','The Science Museum UK','CC BY 4.0'],
+ ['crosley-record','Crosley suitcase record player','preloved','turntable','#2C6577','Teal and cream','Very good',209,'Portable record player with built-in speakers. Platter speed, needle and speakers tested on 33 and 45 rpm records.',{Speeds:'33, 45, 78 rpm',Power:'Mains',Includes:'Power adapter'},'crosley','Crosley Record Player.jpg','HomeSpot HQ','CC BY 2.0'],
+ ['wii-console','Nintendo Wii with remote','preloved','console','#F2F2F2','White','Very good',420,'Disc drive, Wi-Fi and Bluetooth tested. Comes with one Wii Remote, strap and sensor bar.',{Region:'PAL',Includes:'Remote, sensor bar, cables'},'wii','Wii-Console.png','Evan-Amos','Public domain'],
+ ['psp-3000','Sony PSP 3000','preloved','psp','#C9C9C9','Silver','Good',350,'Screen without dead pixels, UMD drive tested, new battery. Minor wear on edges.',{Storage:'4 GB memory stick',Includes:'Charger'},'psp','PSP-3000-Silver.jpg','Evan-Amos','CC BY-SA 3.0'],
+ ['nintendo-ds-lite','Nintendo DS Lite','preloved','ds','#F3A6C0','Pink','Good',320,'Both screens, hinge and touch input tested. Comes with a matching stylus.',{Includes:'Charger, stylus'},'ds','Nintendo DS Rose.JPG','Savant-fou','CC BY-SA 3.0'],
+ ['nikon-d3000','Nikon D3000 with 18–55 mm VR lens','preloved','camera','#3A3A3A','Black','Good',750,'Entry-level DSLR, great for learning. Shutter count 18,400; sensor cleaned; autofocus and all buttons tested.',{Lens:'18–55 mm VR',Shutter:'18,400 actuations',Includes:'Battery, charger, strap'},'nikon','Nikon D3000 DSLR by Davit Sharyan (adjusted).jpg','Davit.Sharyan','CC BY-SA 4.0'],
+ ['tefal-airfryer','Tefal air fryer','preloved','airfryer','#2E2E2E','Stainless steel','Like new',190,'Barely used. Heating element and timer tested; basket deep-cleaned.',{Capacity:'4.2 L',Power:'1500 W'},'airfryer','Airfryer.jpg','Djsgmnd','CC BY-SA 4.0'],
+ ['sunbeam-toaster','Sunbeam chrome toaster','preloved','toaster','#D8D8D8','Chrome','Very good',110,'Retro two-slice toaster in polished chrome. Browning control and crumb tray tested.',{Power:'850 W',Slots:'2'},'toaster','Toaster.jpg','Donovan Govan','CC BY-SA 3.0'],
+ ['kindle-pw','Kindle Paperwhite','new','ereader','#1F2A30','Black','New',599,'Sealed in box. Glare-free 7-inch display and weeks of battery life.',{Screen:'7 inch',Storage:'16 GB',Warranty:'Manufacturer + REBOOTED'},'kindle','2023 Amazon Kindle Paperwhite (1).jpg','Jacek Halicki','CC BY-SA 4.0'],
+ ['insta360-x4','Insta360 X4 360° camera','new','action','#2E2E2E','Black','New',1999,'Sealed in box. 8K 360° action camera with stabilisation for travel and sport.',{Video:'8K 360°',Waterproof:'10 m'},'insta360','Insta360 X4 su una superficie bianca.jpg','ItzANormalFioko','CC BY-SA 4.0'],
+ ['sony-wh-ch510','Sony WH-CH510 wireless headphones','new','headphones','#2E4FA3','Blue','New',149,'Sealed in box. Light, foldable Bluetooth headphones with up to 35 hours of battery.',{Battery:'35 hours',Connection:'Bluetooth 5.0'},'headphones','Sony WH-CH510 Bluetooth Over-Ear Headphone.jpg','RPSkokie','CC BY-SA 4.0'],
+ ['bosch-kettle','Bosch glass kettle, 1.7 L','new','kettle','#2E2E2E','Black and glass','New',189,'Sealed in box. Glass kettle with auto shut-off and a removable limescale filter.',{Capacity:'1.7 L',Power:'2200 W'},'kettle','2023 Czajnik elektryczny Bosch (1).jpg','Jacek Halicki','CC BY-SA 4.0'],
+ ['mp3-player','MP3 player with FM radio','new','mp3','#2E4FA3','Blue','New',80,'Sealed in box. 16 GB player with colour screen, FM radio and voice recorder.',{Storage:'16 GB',Battery:'15 hours'},'mp3','Mp3 Player Blue.jpg','Strange Anomaly','CC BY 4.0']
+].map(r=>({id:r[0],name:r[1],cat:r[2],kind:r[3],color:r[4],colorName:r[5],grade:r[6],price:r[7],desc:r[8],specs:r[9],img:r[10],file:r[11],by:r[12],lic:r[13]}));
+const photo=(p,cls='')=>`<img class="ph ${cls}" src="img/${p.img}.jpg" alt="${esc(p.name)}, ${esc(p.colorName)}" loading="lazy">`;
+const credit=p=>`Photo: ${esc(p.by)}, <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p.file.replace(/ /g,'_'))}" rel="noopener">Wikimedia Commons</a>, ${esc(p.lic)}`;
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const aed=n=>n.toLocaleString('en-AE',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+' AED';
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+// ---------- state ----------
+let cart={},promo=null,order=null;
+try{cart=JSON.parse(localStorage.getItem('rb-cart')||'{}')||{}}catch(e){cart={}}
+const save=()=>{try{localStorage.setItem('rb-cart',JSON.stringify(cart))}catch(e){};document.getElementById('cartCount').textContent=Object.values(cart).reduce((a,b)=>a+b,0)};
+const add=(id,n=1)=>{cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];save()};
+let shopCat='all',shopQ='',shopSort='featured';
+
+// totals: prices include 5% VAT; delivery 15 AED, free over 300 AED or for click and collect
+function totals(method){
+ const items=Object.entries(cart).filter(([id])=>byId[id]).map(([id,q])=>({p:byId[id],q}));
+ const sub=items.reduce((a,x)=>a+x.p.price*x.q,0);
+ const disc=promo?Math.round(sub*0.10*100)/100:0;
+ const del=method==='collect'||sub-disc>=300||sub===0?0:15;
+ const total=Math.round((sub-disc+del)*100)/100;
+ const vat=Math.round(total*5/105*100)/100;
+ return {items,sub,disc,del,total,vat};
+}
+const gradeNote={'New':'Sealed in box','Like new':'No visible wear','Very good':'Light signs of use','Good':'Visible wear, works perfectly'};
+
+// ---------- views ----------
+const V={};
+const productCard=p=>`<article class="card p"><a href="#product-${p.id}" class="art" aria-label="${esc(p.name)}">${photo(p)}<span class="tag">${p.cat==='new'?'NEW':'TESTED ✓'}</span></a><div class="body"><span class="small muted">${CAT[p.cat].n} · ${esc(p.colorName)}</span><a class="name" href="#product-${p.id}">${esc(p.name)}</a><span><span class="grade">${p.grade}</span></span><div class="row"><span class="price">${aed(p.price)}</span><button class="add" data-add="${p.id}" aria-label="Add ${esc(p.name)} to cart">+ Add</button></div></div></article>`;
+
+V.home=()=>`
+<section class="band"><div class="hero"><div>
+<h1>Thrift your electronics. Trust every one.</h1>
+<p>Vintage, pre-loved and new electronics in one Dubai store. Every pre-owned item is tested by our technicians before it reaches the shelf, and comes with a 12-month warranty.</p>
+<div class="chips"><span class="chip">✓ Tested before sale</span><span class="chip">12-month warranty</span><span class="chip">10-day returns</span><span class="chip">Pay in 4 with Tabby or Tamara</span></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#shop">Shop all electronics</a><a class="btn ghost" href="#trade-in">Trade in a device</a></div>
+</div><div class="fig" id="heroFig"></div></div></section>
+<section class="band" style="padding-top:0"><div class="wrap"><h2>Shop by category</h2><div class="cats">
+${Object.entries(CAT).map(([k,c])=>{const s=P.find(p=>p.cat===k&&p.img===({vintage:'walkman',preloved:'wii',new:'headphones'})[k]);return `<a class="card cat" href="#shop-${k}"><div class="art">${photo(s,'cover')}</div><div class="tx"><h3>${c.n}</h3><p class="muted" style="margin:0">${c.d} · ${P.filter(p=>p.cat===k).length} items</p></div></a>`}).join('')}
+</div></div></section>
+<section class="band teal"><div class="wrap"><h2>How every pre-owned item reaches the shelf</h2><p style="max-width:40em">Buying used shouldn't mean guessing. This is the check each device passes before we put a price tag on it.</p><div class="how">
+${[['Inspect','We check the body, ports, screen and battery health, and log any wear.','M8 20a12 12 0 1 0 24 0 12 12 0 0 0-24 0zM29 29l9 9'],['Test','Every function is tested on our bench: playback, buttons, charging, Wi-Fi.','M6 24h8l5-12 8 24 5-12h12'],['Grade','We grade the condition honestly: like new, very good or good.','M10 8h20l10 10v22H10zM16 24h18M16 32h12'],['Guarantee','It goes on sale with a 12-month warranty and a printed test report.','M24 6l14 6v10c0 10-6 16-14 20C16 38 10 32 10 22V12zM18 24l5 5 9-10']].map(([h,t,d])=>`<div class="card"><div class="ic"><svg width="32" height="32" viewBox="0 0 48 48" fill="none" stroke="#161616" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg></div><h3>${h}</h3><p class="muted" style="margin:0">${t}</p></div>`).join('')}
+</div></div></section>
+<section class="band"><div class="wrap"><div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap"><h2>Fresh on the shelf</h2><a class="btn ghost" href="#shop">See all ${P.length} items</a></div>
+<div class="grid" style="margin-top:18px">${['ipod-mini-blue','wii-console','crosley-record','kindle-pw'].map(i=>productCard(byId[i])).join('')}</div></div></section>
+<section class="band" style="padding-top:0"><div class="split card" style="padding:clamp(20px,4vw,40px)"><div><h2>Try it before you buy it</h2><p>Visit our store in Al Karama, a short walk from ADCB metro station. Plug in, press play and test any item at our testing bench. Order online and collect in store for free.</p><a class="btn" href="#visit">Plan your visit</a></div><div style="aspect-ratio:16/10">${storeArt()}</div></div></section>
+<section class="band" style="padding-top:0"><div class="wrap card" style="padding:24px"><h3>Reviews</h3><p class="muted" style="margin:0">We're a new store, so we don't have customer reviews yet. After your first order we'll invite you to leave an honest Google review, and the first ones will appear here.</p></div></section>`;
+
+function storeArt(){return `<svg viewBox="0 0 400 250" width="100%" height="100%" role="img" aria-label="Illustration of the REBOOTED shopfront"><rect width="400" height="250" fill="#9ED2C6" rx="14"/><rect x="40" y="60" width="320" height="180" fill="#fff" stroke="#161616" stroke-width="4"/><rect x="28" y="36" width="344" height="40" rx="8" fill="#161616"/><text x="200" y="64" text-anchor="middle" font-family="Rubik, Arial, sans-serif" font-weight="900" font-size="24" fill="#F4C542" letter-spacing="4">REBOOTED</text>${Array.from({length:12},(_,i)=>`<path d="M${40+i*26.7} 76h26.7v18a13.3 13.3 0 0 1-26.7 0z" fill="${i%2?'#E4572E':'#F4C542'}" stroke="#161616" stroke-width="2"/>`).join('')}<rect x="60" y="112" width="170" height="110" rx="6" fill="#FFF3C9" stroke="#161616" stroke-width="4"/><g transform="translate(70 120) scale(.42)">${D.crt('#C47A4D')}</g><g transform="translate(150 140) scale(.36)">${D.boombox('#B23A3A')}</g><rect x="250" y="112" width="90" height="128" rx="6" fill="#2C6577" stroke="#161616" stroke-width="4"/><rect x="262" y="124" width="66" height="22" rx="11" fill="#F4C542"/><text x="295" y="140" text-anchor="middle" font-family="Rubik, Arial, sans-serif" font-weight="800" font-size="12" fill="#161616">OPEN</text><circle cx="328" cy="180" r="5" fill="#F4C542"/></svg>`}
+
+function heroArt(el){const ids=['walkman','ipodmini','crosley','ds','nikon','headphones'];el.innerHTML=`<div class="shelf">${ids.map((k,i)=>{const p=P.find(x=>x.img===k);return `<a class="sh" href="#product-${p.id}" style="--r:${[-2,1.5,-1,2,-1.5,1][i]}deg">${photo(p)}<span class="tag">${p.cat==='new'?'NEW':'TESTED ✓'}</span><span class="pt">${aed(p.price)}</span></a>`}).join('')}</div><span class="badge">12-month warranty on everything</span>`}
+
+V.shop=cat=>{if(cat)shopCat=cat;return `<section class="band"><div class="wrap"><h1>Shop</h1><p class="muted" style="margin:0">${P.length} items in stock. Every pre-owned item is tested and covered by a 12-month warranty. Sample stock for this demo.</p>
+<div class="shopbar"><label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search: Walkman, iPod, kettle…" value="${esc(shopQ)}" aria-label="Search products"></label>
+<select class="sort" id="sort" aria-label="Sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
+<div class="tabs" role="group" aria-label="Category">${[['all','All'],...Object.entries(CAT).map(([k,c])=>[k,c.n])].map(([k,n])=>`<button class="tab" data-cat="${k}" aria-pressed="${shopCat===k}">${n}</button>`).join('')}</div>
+<div class="grid" id="grid" style="margin-top:22px"></div></div></section>`};
+function renderGrid(){const g=document.getElementById('grid');if(!g)return;const q=shopQ.trim().toLowerCase();let list=P.filter(p=>(shopCat==='all'||p.cat===shopCat)&&(!q||(p.name+' '+p.colorName+' '+p.desc+' '+CAT[p.cat].n).toLowerCase().includes(q)));if(shopSort==='low')list=[...list].sort((a,b)=>a.price-b.price);if(shopSort==='high')list=[...list].sort((a,b)=>b.price-a.price);g.innerHTML=list.length?list.map(productCard).join(''):`<div class="card empty" style="grid-column:1/-1"><h3>Nothing matches “${esc(shopQ)}”</h3><p class="muted">Try another word, or <a href="#contact">ask us to look out for it</a>. New trade-ins arrive every week.</p></div>`;document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-pressed',t.dataset.cat===shopCat));const s=document.getElementById('sort');if(s)s.value=shopSort}
+
+V.product=id=>{const p=byId[id];if(!p)return V.notfound();const rel=P.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,4);return `<section class="band"><div class="wrap"><a class="back" href="#shop-${p.cat}">← Back to ${CAT[p.cat].n}</a></div><div class="pd"><div><div class="card art">${photo(p)}</div><p class="small muted" style="margin-top:12px">Stock photo of this model; your item's own photos and test report are shown in store. ${credit(p)}</p></div><div>
+<span class="small muted">${CAT[p.cat].n} · ${esc(p.colorName)}</span><h1 style="font-size:clamp(32px,4.5vw,48px)">${esc(p.name)}</h1><div class="price" style="font-size:30px">${aed(p.price)}</div><p class="small muted" style="margin:2px 0 0">Including 5% VAT · or 4 payments of ${aed(Math.round(p.price/4*100)/100)} with Tabby or Tamara</p>
+<p style="font-size:18px">${esc(p.desc)}</p>
+<div class="facts"><div class="fact"><b>Condition</b>${p.grade}<div class="small muted">${gradeNote[p.grade]}</div></div><div class="fact"><b>Checked</b>${p.cat==='new'?'Sealed, factory new':'Tested on our bench'}<div class="small muted">${p.cat==='new'?'Manufacturer warranty':'Test report included'}</div></div><div class="fact"><b>Warranty</b>12 months<div class="small muted">10-day returns</div></div></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button class="btn" data-add="${p.id}">Add to cart</button><a class="btn ghost" href="#visit">Try it in store</a></div>
+<table class="specs"><tbody>${Object.entries(p.specs).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}<tr><td>Colour</td><td>${esc(p.colorName)}</td></tr><tr><td>Delivery</td><td>Free click and collect · 15 AED delivery in the UAE, free over 300 AED</td></tr></tbody></table>
+</div></div>${rel.length?`<div class="wrap" style="margin-top:48px"><h2>More ${CAT[p.cat].n.toLowerCase()}</h2><div class="grid">${rel.map(productCard).join('')}</div></div>`:''}</section>`};
+
+V.cart=()=>{const t=totals('delivery');if(!t.items.length)return `<section class="band"><div class="wrap card empty"><h1>Your cart is empty</h1><p class="muted">Browse tested vintage, pre-loved and new electronics.</p><a class="btn" href="#shop">Go to the shop</a></div></section>`;
+return `<section class="band"><div class="wrap"><h1>Your cart</h1></div><div class="cartwrap"><div class="card">${t.items.map(({p,q})=>`<div class="line"><a class="art" href="#product-${p.id}">${photo(p)}</a><div><a href="#product-${p.id}" style="font-weight:800;text-decoration:none">${esc(p.name)}</a><div class="small muted">${CAT[p.cat].n} · ${esc(p.colorName)} · ${p.grade}</div><div style="font-weight:800">${aed(p.price)}</div></div><div class="act" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="qty"><button data-q="${p.id}" data-d="-1" aria-label="One fewer">−</button><span>${q}</span><button data-q="${p.id}" data-d="1" aria-label="One more">+</button></div><button class="link" data-rm="${p.id}">Remove</button></div></div>`).join('')}</div>
+<aside class="card sum">${summary(t,'delivery')}<form id="promoForm" class="promo"><input id="promo" placeholder="Promo code" aria-label="Promo code" value="${promo?'REBOOT10':''}"><button class="btn ghost" type="submit">Apply</button></form><p id="promoMsg" class="small ${promo?'':'muted'}">${promo?'REBOOT10 applied: 10% off.':'Try REBOOT10 for 10% off your first order.'}</p><a class="btn" style="width:100%;justify-content:center" href="#checkout">Go to checkout</a><p class="small muted">Free click and collect at our Al Karama store is available at checkout.</p></aside></div></section>`};
+function summary(t,m){return `<h3>Order summary</h3><div class="r"><span>Items (${t.items.reduce((a,x)=>a+x.q,0)})</span><span>${aed(t.sub)}</span></div>${t.disc?`<div class="r" style="color:var(--acc)"><span>Promo REBOOT10 (−10%)</span><span>−${aed(t.disc)}</span></div>`:''}<div class="r"><span>${m==='collect'?'Click and collect':'Delivery'}</span><span>${t.del?aed(t.del):'Free'}</span></div><div class="r tot"><span>Total</span><span>${aed(t.total)}</span></div><div class="r small muted"><span>Includes VAT (5%)</span><span>${aed(t.vat)}</span></div>`}
+
+V.checkout=()=>{const t=totals('delivery');if(!t.items.length)return V.cart();return `<section class="band"><div class="wrap"><a class="back" href="#cart">← Back to cart</a><h1>Checkout</h1></div><div class="cartwrap"><form id="co" class="card" style="padding:clamp(18px,3vw,28px)" novalidate>
+<h3>Your details</h3><div class="two"><div class="f"><label for="fn">Full name</label><input id="fn" required autocomplete="name"></div><div class="f"><label for="ph">Mobile number</label><input id="ph" required type="tel" autocomplete="tel" placeholder="05X XXX XXXX"></div></div><div class="f"><label for="em">Email for your receipt</label><input id="em" required type="email" autocomplete="email"></div>
+<h3>How do you want it?</h3><label class="opt"><input type="radio" name="m" value="collect" checked><span><b>Click and collect · Free</b><br><span class="small muted">Ready in 24 hours at REBOOTED, Al Karama. Test it at the counter before you take it home.</span></span></label><label class="opt"><input type="radio" name="m" value="delivery"><span><b>Home delivery</b><br><span class="small muted">1–3 working days across the UAE · 15 AED, free over 300 AED</span></span></label>
+<div id="addr" hidden><div class="two"><div class="f"><label for="emi">Emirate</label><select id="emi">${['Dubai','Abu Dhabi','Sharjah','Ajman','Umm Al Quwain','Ras Al Khaimah','Fujairah'].map(e=>`<option>${e}</option>`).join('')}</select></div><div class="f"><label for="ar">Area</label><input id="ar" placeholder="e.g. Al Barsha"></div></div><div class="f"><label for="st">Building, street and flat number</label><input id="st" autocomplete="street-address"></div></div>
+<h3>Payment</h3><label class="opt"><input type="radio" name="pay" value="Card on delivery or at collection" checked><span><b>Card or cash on delivery / at collection</b></span></label><label class="opt"><input type="radio" name="pay" value="Tabby"><span><b>Tabby</b> · 4 interest-free payments of ${aed(Math.round(t.total/4*100)/100)}</span></label><label class="opt"><input type="radio" name="pay" value="Tamara"><span><b>Tamara</b> · split into 4, no fees</span></label>
+<p class="small muted">Demo store: placing an order here doesn't charge you or reserve stock.</p><p id="coErr" class="err" role="alert"></p><button class="btn" type="submit">Place order</button></form>
+<aside class="card sum" id="coSum">${summary(t,'collect')}</aside></div></section>`};
+
+V.thanks=()=>{if(!order)return V.home();return `<section class="band"><div class="wrap card" style="padding:clamp(22px,4vw,44px);max-width:760px"><svg width="72" height="72" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#2C6577" stroke="#161616" stroke-width="2"/><path d="M14 25l7 7 13-15" fill="none" stroke="#F4C542" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Thanks, ${esc(order.name.split(' ')[0])}!</h1><p style="font-size:18px">Order <b>${order.no}</b> is confirmed${order.m==='collect'?'. We\'ll message you when it\'s ready to collect at our Al Karama store, usually within 24 hours.':'. It will arrive in 1–3 working days.'}</p><p>Payment: ${esc(order.pay)} · Total ${aed(order.total)} (incl. ${aed(order.vat)} VAT)</p><ul>${order.items.map(x=>`<li>${x.q} × ${esc(x.n)}</li>`).join('')}</ul><p class="small muted">This is a demo store, so no email receipt is sent and nothing is charged.</p><a class="btn" href="#shop">Keep shopping</a></div></section>`};
+
+const TI={phone:['Smartphone',[150,900]],console:['Game console',[120,600]],ipod:['iPod or MP3 player',[40,300]],camera:['Camera',[150,1200]],audio:['CD, cassette or record player',[40,250]],kitchen:['Small kitchen appliance',[20,150]]};
+V['trade-in']=()=>`<section class="band"><div class="split"><div><h1>Trade in your old tech</h1><p style="font-size:18px">Bring us a device you no longer use. We test it, make you an offer on the spot, and pay in cash or store credit worth 10% more. Working or not, we'll take a look.</p><div class="chips"><span class="chip">Instant offer in store</span><span class="chip">+10% as store credit</span><span class="chip">Data wiped securely</span></div></div>
+<form id="ti" class="card" style="padding:clamp(18px,3vw,28px)"><h3>Get an estimate</h3><div class="f"><label for="tk">What is it?</label><select id="tk">${Object.entries(TI).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')}</select></div><div class="f"><label for="tc">Condition</label><select id="tc"><option value="1">Works perfectly, looks great</option><option value=".7" selected>Works, with signs of use</option><option value=".35">Works with faults</option><option value=".1">Doesn't turn on</option></select></div><div class="f"><label for="ta">Age</label><select id="ta"><option value="1">Under 2 years</option><option value=".75" selected>2–5 years</option><option value=".6">Over 5 years</option><option value="1.1">Vintage collectable (20+ years)</option></select></div><div class="card" style="padding:16px;background:var(--soft);box-shadow:none" aria-live="polite"><div class="small muted">Estimated offer</div><div id="est" class="price" style="font-size:30px"></div><div id="est2" class="small muted"></div></div><p class="small muted">Estimate only. The final offer is made after we test the device in store.</p><a class="btn" href="#visit">Bring it to the store</a></form></div></section>`;
+function estimate(){const k=document.getElementById('tk');if(!k)return;const [lo,hi]=TI[k.value][1];const f=+document.getElementById('tc').value*+document.getElementById('ta').value;const a=Math.max(10,Math.round(lo*f/5)*5),b=Math.max(20,Math.round(hi*f/5)*5);document.getElementById('est').textContent=`${aed(a)} – ${aed(b)}`;document.getElementById('est2').textContent=`or ${aed(Math.round(a*1.1))} – ${aed(Math.round(b*1.1))} as store credit`}
+
+V.visit=()=>`<section class="band"><div class="split"><div><h1>Visit the store</h1><p style="font-size:18px">Our shop is in Al Karama, Dubai, a short walk from ADCB metro station. Come in to test any item at our bench, collect online orders, or get a trade-in offer.</p>
+<table class="specs"><tbody><tr><td>Address</td><td>REBOOTED, Al Karama, Dubai, UAE</td></tr><tr><td>Metro</td><td>ADCB station (Red Line)</td></tr><tr><td>Saturday – Thursday</td><td>10:00 – 22:00</td></tr><tr><td>Friday</td><td>14:00 – 22:00</td></tr><tr><td>Parking</td><td>Paid street parking nearby</td></tr></tbody></table><p class="small muted">Planned location and opening hours from our business plan.</p><a class="btn" href="https://www.google.com/maps/search/Al+Karama+Dubai" rel="noopener">Open Al Karama in Google Maps</a></div><div class="card" style="aspect-ratio:16/10;overflow:hidden">${storeArt()}</div></div></section>`;
+
+V.about=()=>`<section class="band"><div class="wrap" style="max-width:860px"><h1>About REBOOTED</h1><p style="font-size:19px">We're a Dubai electronics store for every generation of tech: vintage classics, pre-loved devices and the latest releases, all under one roof.</p>
+<h2>Why we started</h2><p>The UAE is one of the fastest-growing e-commerce markets in the world, and electronics is one of its biggest categories. But buying second-hand still means dealing with unknown sellers and items that might not work. We wanted a place where you can buy a used iPod, a retro console or a pre-loved camera with the same confidence as something new.</p>
+<h2>Our promise</h2><table class="specs"><tbody><tr><td>Tested</td><td>Every pre-owned item is inspected and function-tested on our bench, with a printed test report.</td></tr><tr><td>Graded honestly</td><td>Like new, very good or good, with any wear described.</td></tr><tr><td>Guaranteed</td><td>12-month warranty on everything we sell, and 10-day returns.</td></tr><tr><td>Try first</td><td>Test any item in our Al Karama store before you pay.</td></tr><tr><td>Circular</td><td>Trade-ins keep working devices in use and out of landfill.</td></tr></tbody></table>
+<h2>The team</h2><div class="grid">${[['JA','Janice Almeida','Operations'],['MS','Maya Sami','Online store'],['IT','Ivan Trifonov','Marketing'],['EG','Egor Galiev','Finance']].map(([i,n,r])=>`<div class="card" style="padding:18px;display:flex;gap:14px;align-items:center"><span style="width:56px;height:56px;flex:none;border-radius:50%;background:var(--t);color:#F4C542;display:grid;place-items:center;font-weight:900;font-size:20px;border:2px solid var(--line)">${i}</span><span><b>${n}</b><br><span class="small muted">${r}</span></span></div>`).join('')}</div></div></section>`;
+
+V.contact=()=>`<section class="band"><div class="split" style="align-items:start"><div><h1>Contact us</h1><p style="font-size:18px">Questions about an item, a trade-in or your order? Send us a message or drop by the store.</p><table class="specs"><tbody><tr><td>Store</td><td>Al Karama, Dubai, UAE</td></tr><tr><td>Phone / WhatsApp</td><td>+971 4 000 0000</td></tr><tr><td>Email</td><td>hello@rebooted.example</td></tr><tr><td>Hours</td><td>Sat–Thu 10:00–22:00 · Fri 14:00–22:00</td></tr></tbody></table><p class="small muted">Sample contact details for this demo. Replace them with the real ones before launch.</p></div>
+<form id="cf" class="card" style="padding:clamp(18px,3vw,28px)" novalidate><div class="two"><div class="f"><label for="cn">Name</label><input id="cn" required autocomplete="name"></div><div class="f"><label for="ce">Email</label><input id="ce" type="email" required autocomplete="email"></div></div><div class="f"><label for="cs">Topic</label><select id="cs"><option>A product question</option><option>Trade-in</option><option>My order</option><option>Warranty or return</option><option>Something else</option></select></div><div class="f"><label for="cm">Message</label><textarea id="cm" rows="5" required></textarea></div><p id="cfMsg" class="small" role="status"></p><button class="btn" type="submit">Send message</button></form></div></section>`;
+
+V.credits=()=>`<section class="band"><div class="wrap" style="max-width:900px"><h1>Photo credits</h1><p>Product photos are from Wikimedia Commons and are used under the licences below. They show each model, not the exact item for sale.</p><table class="specs stack"><thead><tr><td>Product</td><td>Photographer</td><td>Licence</td></tr></thead><tbody>${P.map(p=>`<tr><td><a href="#product-${p.id}">${esc(p.name)}</a></td><td>${esc(p.by)}</td><td><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p.file.replace(/ /g,'_'))}" rel="noopener">${esc(p.lic)}</a></td></tr>`).join('')}</tbody></table><p class="small muted">Store and team illustrations are original artwork made for this site.</p></div></section>`;
+V.notfound=()=>`<section class="band"><div class="wrap card empty"><h1>Page not found</h1><a class="btn" href="#home">Back to home</a></div></section>`;
+
+// ---------- router ----------
+function route(){const h=(location.hash||'#home').slice(1);const app=document.getElementById('app');let html,key=h;
+ if(h.startsWith('product-')){html=V.product(h.slice(8));key='shop'}
+ else if(h.startsWith('shop-')){html=V.shop(h.slice(5));key='shop'}
+ else if(h==='shop'){html=V.shop('all')}
+ else html=(V[h]||V.notfound)();
+ app.innerHTML=html;document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+key));
+ const hf=document.getElementById('heroFig');if(hf)heroArt(hf);renderGrid();estimate();window.scrollTo(0,0);app.focus({preventScroll:true});document.title='REBOOTED – '+({home:'Tested electronics',shop:'Shop',cart:'Cart',checkout:'Checkout','trade-in':'Trade in',visit:'Visit the store',about:'About us',contact:'Contact',credits:'Photo credits'}[key]||'Tested electronics')}
+addEventListener('hashchange',route);
+
+document.addEventListener('click',e=>{const t=e.target.closest('[data-add],[data-q],[data-rm],[data-cat]');if(!t)return;
+ if(t.dataset.add){add(t.dataset.add);const o=t.textContent;t.textContent='Added ✓';setTimeout(()=>{t.textContent=o},1200)}
+ else if(t.dataset.q){add(t.dataset.q,+t.dataset.d);route()}
+ else if(t.dataset.rm){delete cart[t.dataset.rm];save();route()}
+ else if(t.dataset.cat){shopCat=t.dataset.cat;renderGrid()}});
+document.addEventListener('input',e=>{if(e.target.id==='q'){shopQ=e.target.value;renderGrid()}});
+document.addEventListener('change',e=>{const id=e.target.id;if(id==='sort'){shopSort=e.target.value;renderGrid()}if(['tk','tc','ta'].includes(id))estimate();if(e.target.name==='m'){const m=e.target.value;document.getElementById('addr').hidden=m!=='delivery';document.getElementById('coSum').innerHTML=summary(totals(m),m)}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+ if(f.id==='promoForm'){const v=document.getElementById('promo').value.trim().toUpperCase();promo=v==='REBOOT10';route();if(!promo&&v){document.getElementById('promoMsg').textContent=`“${v}” isn't a valid code.`;document.getElementById('promoMsg').className='small err'}}
+ if(f.id==='co'){const g=i=>document.getElementById(i).value.trim();const m=f.querySelector('[name=m]:checked').value;const err=[];if(!g('fn'))err.push('your name');if(!/^(\+?971|0)?5\d[\s-]?\d{3}[\s-]?\d{4}$/.test(g('ph').replace(/\s/g,'')))err.push('a UAE mobile number (e.g. 050 123 4567)');if(!/^\S+@\S+\.\S+$/.test(g('em')))err.push('a valid email');if(m==='delivery'&&(!g('ar')||!g('st')))err.push('your delivery address');if(err.length){document.getElementById('coErr').textContent='Please add '+err.join(', ')+'.';return}const t=totals(m);order={no:'RB-'+String(Date.now()).slice(-6),name:g('fn'),m,pay:f.querySelector('[name=pay]:checked').value,total:t.total,vat:t.vat,items:t.items.map(x=>({n:x.p.name,q:x.q}))};cart={};promo=null;save();location.hash='thanks'}
+ if(f.id==='cf'){const ok=document.getElementById('cn').value.trim()&&/^\S+@\S+\.\S+$/.test(document.getElementById('ce').value)&&document.getElementById('cm').value.trim();const msg=document.getElementById('cfMsg');msg.className=ok?'small':'small err';msg.textContent=ok?'Thanks! This is a demo site, so messages aren\'t sent yet. Once live, we reply within one working day.':'Please fill in your name, a valid email and a message.'}});
+save();route();
+}
+</script>
+</body>
+</html>
